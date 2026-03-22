@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a1a; /* Fondo oscuro elegante */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* --- ANIMACIÓN DEL TÍTULO (LATIDO) --- */
+        h1 {
+            font-size: 3.5rem; /* Un poco más grande */
+            margin-bottom: 10px;
+            color: #ff4d4d; /* Color rojo suave */
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.7); /* Brillo */
+            
+            /* Aplicamos la animación 'latido' */
+            animation: latido 2s ease-in-out infinite; 
+            display: inline-block; /* Necesario para que la animación funcione bien */
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); } /* Se agranda un poco */
+            100% { transform: scale(1); }
+        }
+
+        /* --- ANIMACIÓN DEL SUBTÍTULO (BRINCO/REBOTE) --- */
+        p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #f0f0f0;
+            
+            /* Aplicamos la animación 'brinco' con un ligero retraso */
+            animation: brinco 1.5s ease-in-out infinite;
+            animation-delay: 0.5s; /* Empieza un poco después que el título */
+            display: inline-block;
+        }
+
+        @keyframes brinco {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); } /* Sube 15 píxeles */
+        }
+
+        /* --- CORAZONES FLOTANTES (Mantenemos la animación anterior) --- */
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 20px;
+            color: #ff4d4d;
+            animation: flotar 5s linear infinite;
+            text-shadow: 0 0 5px rgba(255, 77, 77, 0.5);
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>❤️ ¡Feliz Día! ❤️</h1>
+        <br> <p>Eres la mejor parte de mi día.</p>
+    </div>
+
+    <script>
+        // Script para crear los corazones flotantes
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // Puedes cambiar el emoji aquí
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px'; // Variación de tamaño
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Crea un corazón nuevo cada 300ms
+        setInterval(crearCorazon, 300);
+    </script>
+</body>
+</html>
